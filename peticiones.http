@@ -1,0 +1,52 @@
+### Pruebas de la API del huerto
+### Necesita la extensión "REST Client" de VS Code.
+### Pulsa "Send Request" encima de cada petición para ejecutarla.
+
+@api = http://localhost:3000/api
+
+### 1. Comprobar que la API y la base de datos funcionan
+GET {{api}}/health
+
+### 2. Listar todos los huertos
+GET {{api}}/huertos
+
+### 3. Ver un huerto concreto
+GET {{api}}/huertos/1
+
+### 4. Crear un huerto
+POST {{api}}/huertos
+Content-Type: application/json
+
+{
+  "nombre": "Huerto de la abuela",
+  "ubicacion": "Pueblo",
+  "ancho_m": 10,
+  "largo_m": 15,
+  "descripcion": "Patatas y cebollas"
+}
+
+### 5. Modificar el huerto 1
+PUT {{api}}/huertos/1
+Content-Type: application/json
+
+{
+  "nombre": "Huerto del patio (ampliado)",
+  "ubicacion": "Patio trasero",
+  "ancho_m": 5,
+  "largo_m": 8,
+  "descripcion": "Tomates, pimientos, lechugas y calabacines"
+}
+
+### 6. Borrar el huerto 2
+DELETE {{api}}/huertos/2
+
+### 7. Error de validación: sin nombre → debe responder 400
+POST {{api}}/huertos
+Content-Type: application/json
+
+{
+  "ubicacion": "Terraza"
+}
+
+### 8. Huerto que no existe → debe responder 404
+GET {{api}}/huertos/9999
